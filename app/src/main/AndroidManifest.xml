@@ -8,7 +8,7 @@
     <application
         android:allowBackup="true"
         android:icon="@android:drawable/ic_menu_help"
-        android:label="TTS"
+        android:label="Tepen"
         android:roundIcon="@android:drawable/ic_menu_help"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"

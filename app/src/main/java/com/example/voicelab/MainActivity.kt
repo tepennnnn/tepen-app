@@ -3,25 +3,27 @@ package com.example.voicelab
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.unit.dp
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.voicelab.ui.theme.VoiceLabTheme
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.ui.unit.dp
 import com.example.voicelab.ui.HomeScreen
 import com.example.voicelab.ui.SettingsScreen
 import com.example.voicelab.ui.components.AnimatedAuroraBackground
 import com.example.voicelab.ui.reel.ReelGeneratorScreen
+import com.example.voicelab.ui.theme.VoiceLabTheme
 import com.example.voicelab.viewmodel.ReelViewModel
 import com.example.voicelab.viewmodel.VoiceViewModel
 
@@ -32,7 +34,9 @@ class MainActivity : ComponentActivity() {
     private val reelViewModel: ReelViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContent {
             VoiceLabTheme {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
